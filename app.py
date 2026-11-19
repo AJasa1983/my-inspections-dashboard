@@ -69,7 +69,7 @@ with tab1:
     fails = inspected[inspected['Results'] == 'Fail']['Facility Type'].value_counts()
     totals = inspected['Facility Type'].value_counts()
     type_fail_rate = fails / totals * 100
-    st.bar_chart(type_fail_rate.sort_values(ascending=False))
+    st.bar_chart(type_fail_rate.sort_values(ascending=False), horizontal=True, sort=False, y_label="Fail rate (%)")
 
 with tab3:
     st.subheader("How does establishment risk classification relate to inspection outcomes?")
