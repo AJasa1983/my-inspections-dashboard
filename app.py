@@ -76,7 +76,8 @@ with tab3:
     risk_fails = inspected[inspected['Results'] == 'Fail']['Risk'].value_counts()
     risk_totals = inspected['Risk'].value_counts()
     risk_fail_rate = risk_fails / risk_totals * 100
-    st.bar_chart(risk_fail_rate)
+    st.bar_chart(risk_fail_rate, x_label="Risk level", y_label="Fail rate (%)")
+
 
 with tab2:
     st.subheader("What are the most common food safety violations found during inspections?")
@@ -84,7 +85,10 @@ with tab2:
     all_violations = with_violations['Violations'].str.split(' | ', regex=False).explode()
     violation_names = all_violations.str.split(' - Comments', regex=False).str[0]
     top_violations = violation_names.value_counts().head(10)
-    st.bar_chart(top_violations, horizontal=True)
+    top_violations.index = top_violations.index.str.replace('. ', ' - ', n=1, regex=False)
+    st.bar_chart(top_violations, horizontal=True, sort=False, y_label="Number of times found")
+    st.table(top_violations)
+
 
 with tab4:
     st.subheader("Which geographical areas in Chicago have the highest concentration of failed inspections?")
@@ -106,11 +110,12 @@ with tab7:
     zip_totals = inspected['Zip'].value_counts()
     zip_fail_rate = zip_fails/ zip_totals* 100
     zip_fail_rate = zip_fail_rate[zip_totals >= 100]
-    st.bar_chart(zip_fail_rate.sort_values(ascending=False).head(10), horizontal=True)
+    st.bar_chart(zip_fail_rate.sort_values(ascending=False).head(10), horizontal=True, sort=False, y_label="Fail rate (%)")
+    
 
 with tab0:
     st.subheader("What is the overall food safety compliance performance of food establishments in Chicago?")
-    st.bar_chart(results)
+    st.bar_chart(inspected['Results'].value_counts(), horizontal=True, sort=False, y_label="Number of inspections")
 
 with tab6:
     st.subheader("Inspection records")
