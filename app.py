@@ -65,7 +65,7 @@ col5.container(border=True).metric("Avg violations", round(avg_viol, 2))
 tab0, tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(["🏠 Overview", "🏪 Business types", "⚠️ Violations", "📊 Risk levels", "📍 Locations", "📈 Trends", "🗂️ Data", "📮 Zip codes"])
 
 with tab1:
-    st.subheader("Which types of establishments fail most often?")
+    st.subheader("Which types of food establishments experience the highest inspection failure rates?")
     fails = inspected[inspected['Results'] == 'Fail']['Facility Type'].value_counts()
     totals = inspected['Facility Type'].value_counts()
     type_fail_rate = fails / totals * 100
