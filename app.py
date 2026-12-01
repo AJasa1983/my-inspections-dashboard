@@ -69,6 +69,7 @@ with tab1:
     fails = inspected[inspected['Results'] == 'Fail']['Facility Type'].value_counts()
     totals = inspected['Facility Type'].value_counts()
     type_fail_rate = fails / totals * 100
+    type_fail_rate = type_fail_rate.round(1).rename("Fail rate (%)")
     st.bar_chart(type_fail_rate.sort_values(ascending=False), horizontal=True, sort=False, y_label="Fail rate (%)")
 
 with tab3:
@@ -76,6 +77,7 @@ with tab3:
     risk_fails = inspected[inspected['Results'] == 'Fail']['Risk'].value_counts()
     risk_totals = inspected['Risk'].value_counts()
     risk_fail_rate = risk_fails / risk_totals * 100
+    risk_fail_rate = risk_fail_rate.round(1).rename("Fail rate (%)")
     st.bar_chart(risk_fail_rate, x_label="Risk level", y_label="Fail rate (%)")
 
 
@@ -101,6 +103,7 @@ with tab5:
     year_fails = inspected[inspected['Results'] == 'Fail']['Year'].value_counts()
     year_totals = inspected['Year'].value_counts()
     year_fail_rate = year_fails / year_totals * 100
+    year_fail_rate = year_fail_rate.round(1).rename("Fail rate (%)")
     year_fail_rate.index = year_fail_rate.index.astype(str)
     st.line_chart(year_fail_rate)
 
@@ -109,6 +112,7 @@ with tab7:
     zip_fails = inspected[inspected['Results'] == 'Fail']['Zip'].value_counts()
     zip_totals = inspected['Zip'].value_counts()
     zip_fail_rate = zip_fails/ zip_totals* 100
+    zip_fail_rate = zip_fail_rate.round(1).rename("Fail rate (%)")
     zip_fail_rate = zip_fail_rate[zip_totals >= 100]
     st.bar_chart(zip_fail_rate.sort_values(ascending=False).head(10), horizontal=True, sort=False, y_label="Fail rate (%)")
     
